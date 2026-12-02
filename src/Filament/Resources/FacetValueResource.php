@@ -10,7 +10,7 @@ use Filament\Schemas\Schema;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use FilamentTiptapEditor\TiptapEditor;
+use Filament\Forms\Components\RichEditor;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Facades\Auth;
@@ -43,7 +43,7 @@ class FacetValueResource extends Resource
                     ->required(),
                 Forms\Components\TextInput::make('link')
                     ->maxLength(255),
-                TiptapEditor::make('description')
+                RichEditor::make('description')
                     ->columnSpanFull(),
             ]);
     }
